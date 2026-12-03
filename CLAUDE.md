@@ -1,5 +1,17 @@
 # kiro-hyprland-noctalia — Claude project instructions
 
+**This is kiro-hyprland-noctalia-nemesis, the testing twin of `~/KIRO/kiro-hyprland-noctalia`** (cloned with full history from production `1af597a`,
+2026-12-03). Package `kiro-hyprland-noctalia-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-hyprland-noctalia-nemesis`, flow `flow-kiro-hyprland-noctalia-nemesis`,
+nemesis_repo) provides/conflicts `kiro-hyprland-noctalia`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-hyprland-noctalia`). **Differs from production:** the session wrapper calls `kiro-seed-config`
+(.config/kiro-hyprland-noctalia) so a user without the config folder still gets it (study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`). **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-hyprland-noctalia-nemesis`.
+
 ## Overview
 Config package for the **Kiro Hyprland (noctalia) edition** — the Hyprland member
 of the KIROTUX Wayland line paired with noctalia v5 (sibling to

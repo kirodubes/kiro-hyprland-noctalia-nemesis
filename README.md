@@ -1,5 +1,7 @@
 # kiro-hyprland-noctalia
 
+> **Testing twin** of [kiro-hyprland-noctalia](https://github.com/kirodubes/kiro-hyprland-noctalia): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **Kiro Hyprland (noctalia) edition** — the Hyprland member of the KIROTUX
 Wayland line, paired with the **noctalia** (v5) desktop shell. Public,
 open-core, shipped through the Kiro package repo (`nemesis_repo`).
