@@ -5,12 +5,21 @@
 ### What Changed
 - **Super+Shift+D opens the app launcher too** (Erik), next to Super+D; `keybindings.txt` lists it. The key was free
   in this edition.
+- **The terminal gets noctalia's colours and stays see-through for a user without an alacritty config.** Since
+  kiro-system-files ships /etc/alacritty/alacritty.toml, noctalia's apply.sh no longer creates a user config (it
+  would hide that file), so the terminal lost the noctalia colours. A config that apply.sh broke earlier (two imports
+  without a comma: alacritty showed a red error bar and ignored the file) is repaired at login.
 
 ### Technical Details
 - One `bind(mod .. " + SHIFT + D", "App launcher", run(launcher))` line in `hyprland.lua`. Tested on picard as newuser.
+- usr/bin/kiro-hyprland-noctalia-session: before exec, writes ~/.config/alacritty/alacritty.toml when missing (multi-line import of
+  themes/noctalia.toml, opacity = 0.8) and puts the comma back in a broken one-line import (sed on "a"<spaces>"b").
+  Checked with noctalia 5.6.0 apply.sh and tomllib: new file + apply.sh, old dms file + apply.sh + repair, all valid.
+  A missing imported file is harmless (alacritty starts without an error bar).
 
 ### Files Modified
 - `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua`, `etc/skel/.config/kiro-hyprland-noctalia/keybindings.txt`
+- usr/bin/kiro-hyprland-noctalia-session
 
 ## 2026.12.03
 
