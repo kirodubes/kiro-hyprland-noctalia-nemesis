@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **Super+Shift+D opens the app launcher too** (Erik), next to Super+D; `keybindings.txt` lists it. The key was free
+  in this edition.
+
+### Technical Details
+- One `bind(mod .. " + SHIFT + D", "App launcher", run(launcher))` line in `hyprland.lua`. Tested on picard as newuser.
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua`, `etc/skel/.config/kiro-hyprland-noctalia/keybindings.txt`
+
 ## 2026.12.03
 
 ### What Changed
